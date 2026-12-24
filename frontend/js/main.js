@@ -1,3 +1,4 @@
+
 import { tutorService } from "./services/tutorService.js";
 import { animalService } from "./services/animalService.js";
 import { petshopView } from "./ui/petshopView.js";
@@ -46,12 +47,16 @@ document.getElementById("formTutor").addEventListener("submit", async (evento) =
   limparAviso();
 
   const id = document.getElementById("tutorId").value;
+  const botaoSalvar = document.getElementById("btnSalvarTutor");
 
   const dados = {
     nome: document.getElementById("tutorNome").value,
     telefone: document.getElementById("tutorTelefone").value,
     email: document.getElementById("tutorEmail").value,
   };
+
+  botaoSalvar.disabled = true;
+  botaoSalvar.textContent = "Salvando...";
 
   try {
     if (id) {
@@ -66,6 +71,11 @@ document.getElementById("formTutor").addEventListener("submit", async (evento) =
     await carregarDados();
   } catch (erro) {
     mostrarAviso(erro.message, "danger");
+  } finally {
+    botaoSalvar.disabled = false;
+    botaoSalvar.textContent = document.getElementById("tutorId").value
+      ? "Salvar alterações"
+      : "Cadastrar tutor";
   }
 });
 
@@ -93,6 +103,7 @@ async function excluirTutor(tutor) {
     await tutorService.remover(tutor.id);
     mostrarAviso("Tutor excluído com sucesso!", "success");
     await carregarDados();
+    document.getElementById("tituloTutores").focus();
   } catch (erro) {
     mostrarAviso(erro.message, "danger");
   }
@@ -104,6 +115,7 @@ document.getElementById("formAnimal").addEventListener("submit", async (evento) 
   limparAviso();
 
   const id = document.getElementById("animalId").value;
+  const botaoSalvar = document.getElementById("btnSalvarAnimal");
 
   const dados = {
     nome: document.getElementById("animalNome").value,
@@ -112,6 +124,9 @@ document.getElementById("formAnimal").addEventListener("submit", async (evento) 
     dataNascimento: document.getElementById("animalNascimento").value,
     tutorId: document.getElementById("animalTutor").value,
   };
+
+  botaoSalvar.disabled = true;
+  botaoSalvar.textContent = "Salvando...";
 
   try {
     if (id) {
@@ -126,6 +141,11 @@ document.getElementById("formAnimal").addEventListener("submit", async (evento) 
     await carregarDados();
   } catch (erro) {
     mostrarAviso(erro.message, "danger");
+  } finally {
+    botaoSalvar.disabled = false;
+    botaoSalvar.textContent = document.getElementById("animalId").value
+      ? "Salvar alterações"
+      : "Cadastrar animal";
   }
 });
 
@@ -141,6 +161,7 @@ async function excluirAnimal(animal) {
     await animalService.remover(animal.id);
     mostrarAviso("Animal excluído com sucesso!", "success");
     await carregarDados();
+    document.getElementById("tituloAnimais").focus();
   } catch (erro) {
     mostrarAviso(erro.message, "danger");
   }
